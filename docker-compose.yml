@@ -1,0 +1,31 @@
+services:
+    db:
+       build: ./db
+       container_name: db
+       ports:
+         - "5432:5432"
+       environment:
+         - POSTGRES_DB=blog_db
+         - POSTGRES_USER=postgres
+         - POSTGRES_PASSWORD=Samsung$1234
+
+       volumes:
+         - blog-db-data:/var/lib/postgresql/data
+
+    app:
+        build: ./app
+        container_name: web
+        ports:
+          - "5000:5000"
+        environment:
+          - DB_HOST=db
+          - DB_NAME=blog_db
+          - DB_USER=postgres
+          - DB_PASSWORD=Samsung$1234
+
+        depends_on:
+          - db
+
+volumes:
+  blog-db-data: {}
+
