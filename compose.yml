@@ -1,6 +1,6 @@
 services:
     db:
-       build: ./db
+       image: postgres:17-alpine
        container_name: db
        ports:
          - "5432:5432"
@@ -10,6 +10,7 @@ services:
          - POSTGRES_PASSWORD=Samsung$1234
 
        volumes:
+         - ./init.sql:/docker-entrypoint-initdb.d/init.sql
          - blog-db-data:/var/lib/postgresql/data
 
     app:
